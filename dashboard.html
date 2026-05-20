@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MARS SPACE</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Code:wght@500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #F97316;
+    --orange-light: #FB923C;
+    --orange-dark: #EA580C;
+    --navy: #1E2340;
+    --navy-light: #2A3058;
+    --gold: #F59E0B;
+    --green: #22C55E;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --red: #EF4444;
+    --bg: #F3F4F6;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --sidebar-w: 220px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 64px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .logo {
+    font-size: 28px; font-weight: 900; color: var(--navy);
+    letter-spacing: -1px; display: flex; align-items: center; gap: 2px;
+    margin-right: auto;
+  }
+  .logo span { color: var(--orange); font-size: 10px; vertical-align: super; }
+
+  .stat-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: #F9FAFB; border: 1.5px solid var(--border);
+    border-radius: 999px; padding: 6px 14px;
+    font-weight: 700; font-size: 14px; color: var(--text);
+    cursor: pointer; transition: border-color .2s;
+  }
+  .stat-pill:hover { border-color: var(--orange); }
+  .stat-pill .icon { font-size: 16px; }
+
+  .btn-subscribe {
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 999px;
+    padding: 8px 20px; font-weight: 800; font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-subscribe:hover { background: var(--orange-dark); }
+
+  .topbar-icons { display: flex; gap: 10px; align-items: center; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #F3F4F6; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: background .2s;
+  }
+  .icon-btn:hover { background: #E5E7EB; }
+
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; cursor: pointer;
+    border: 2px solid var(--orange);
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    position: fixed; top: 64px; left: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    padding: 16px 0;
+    overflow-y: auto;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 20px;
+    font-weight: 700; font-size: 15px; color: var(--text);
+    cursor: pointer; border-radius: 12px; margin: 0 8px;
+    transition: background .15s, color .15s;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: #FFF7ED; color: var(--orange); }
+  .nav-item.active { background: var(--orange); color: #fff; }
+  .nav-icon { font-size: 18px; width: 22px; text-align: center; }
+
+  .sidebar-mascot {
+    margin-top: auto; padding: 20px 16px 8px;
+    display: flex; justify-content: center;
+  }
+  .mascot-img {
+    width: 110px; height: 140px;
+    background: linear-gradient(135deg, #FCD34D 30%, #F97316 100%);
+    border-radius: 16px 16px 0 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  /* Simple SVG mascot */
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    gap: 20px;
+  }
+
+  .content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+  /* ── MAP CARD ── */
+  .map-card {
+    border-radius: 20px; overflow: hidden;
+    background: linear-gradient(160deg, #7DD3FC 0%, #38BDF8 30%, #0EA5E9 60%, #0284C7 100%);
+    position: relative; min-height: 240px;
+    display: flex; align-items: flex-start;
+    box-shadow: 0 8px 32px rgba(0,0,0,.12);
+  }
+
+  .map-inner {
+    width: 100%; height: 240px; position: relative; overflow: hidden;
+  }
+
+  /* Island / landscape elements */
+  .island-ground {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, #86EFAC 0%, #4ADE80 40%, #22C55E 100%);
+    border-radius: 60% 60% 0 0 / 40% 40% 0 0;
+  }
+  .island-ground::before {
+    content: '';
+    position: absolute; top: -18px; left: 10%; right: 10%;
+    height: 40px;
+    background: #4ADE80;
+    border-radius: 50%;
+  }
+
+  .volcano {
+    position: absolute; bottom: 60px; left: 38%;
+    width: 0; height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 110px solid #7C3F2B;
+  }
+  .volcano-top {
+    position: absolute; bottom: 170px; left: calc(38% + 20px);
+    width: 40px; height: 22px;
+    background: #6B211A;
+    border-radius: 50% 50% 0 0;
+  }
+  .lava {
+    position: absolute; bottom: 182px; left: calc(38% + 14px);
+    width: 52px; height: 18px;
+    background: radial-gradient(circle, #FCD34D 0%, #F97316 60%, #DC2626 100%);
+    border-radius: 50%;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.15); opacity: .85; }
+  }
+
+  .sea-left {
+    position: absolute; bottom: 0; left: 0; width: 22%;
+    height: 90px;
+    background: #0EA5E9;
+    border-radius: 0 40% 0 0;
+  }
+  .sea-right {
+    position: absolute; bottom: 0; right: 0; width: 25%;
+    height: 100px;
+    background: #0284C7;
+    border-radius: 40% 0 0 0;
+  }
+
+  /* Path dots */
+  .path-dots {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .dot {
+    position: absolute;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #fff; border: 3px solid #D1D5DB;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .dot.done { background: #8B5CF6; border-color: #7C3AED; color: #fff; }
+  .dot.active { background: var(--orange); border-color: var(--orange-dark); color: #fff; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.5)} 50%{box-shadow:0 0 0 8px rgba(249,115,22,0)} }
+
+  /* Sailboat */
+  .sailboat {
+    position: absolute; bottom: 85px; right: 8%;
+    width: 70px;
+    animation: bobbing 3s ease-in-out infinite;
+  }
+  @keyframes bobbing { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+
+  .boat-hull {
+    width: 70px; height: 22px;
+    background: linear-gradient(180deg, #92400E, #78350F);
+    border-radius: 0 0 40px 40px;
+    position: relative;
+  }
+  .boat-mast {
+    width: 3px; height: 55px; background: #6B2800;
+    position: absolute; bottom: 18px; left: 30px;
+  }
+  .boat-sail {
+    position: absolute; bottom: 36px; left: 33px;
+    width: 0; height: 0;
+    border-bottom: 40px solid rgba(255,255,255,.9);
+    border-right: 28px solid transparent;
+  }
+
+  /* Character */
+  .character {
+    position: absolute; bottom: 108px; left: 56%;
+    width: 38px; height: 52px;
+  }
+  .char-head {
+    width: 26px; height: 26px; background: #FCD34D;
+    border-radius: 50%; margin: 0 auto;
+    border: 2px solid #F59E0B;
+    position: relative;
+  }
+  .char-crown {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    font-size: 16px;
+  }
+  .char-body {
+    width: 28px; height: 22px;
+    background: linear-gradient(180deg, #3B82F6, #1D4ED8);
+    border-radius: 6px 6px 0 0;
+    margin: 0 auto;
+  }
+
+  .expand-btn {
+    position: absolute; bottom: 14px; right: 16px;
+    background: rgba(255,255,255,.9); border: none; border-radius: 8px;
+    padding: 7px 14px; font-weight: 700; font-size: 13px;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  }
+
+  .level-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--navy); color: #fff;
+    border-radius: 12px; padding: 6px 12px;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .lvl-circle {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--orange); display: flex; align-items: center;
+    justify-content: center; font-size: 13px; font-weight: 900;
+  }
+
+  /* ── COURSE CARD ── */
+  .course-card {
+    background: var(--card); border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+
+  .course-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 16px;
+  }
+
+  .progress-ring-wrap {
+    position: relative; width: 64px; height: 64px; flex-shrink: 0;
+  }
+  .progress-ring-wrap svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: #E5E7EB; stroke-width: 5; }
+  .ring-fill { fill: none; stroke: var(--blue); stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 175; stroke-dashoffset: 103; /* 41% */
+    transition: stroke-dashoffset .6s ease;
+  }
+  .ring-label {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 13px; font-weight: 800; color: var(--blue);
+  }
+
+  .course-info { flex: 1; }
+  .course-title { font-size: 18px; font-weight: 800; color: var(--text); }
+  .course-code { font-size: 13px; color: var(--muted); margin-top: 2px; font-family: 'Fira Code', monospace; }
+
+  .course-stats {
+    margin-left: auto; text-align: right;
+  }
+  .stat-nums { display: flex; gap: 12px; align-items: baseline; }
+  .stat-done { font-size: 28px; font-weight: 900; color: var(--text); }
+  .stat-total { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; gap: 12px; }
+
+  .continue-btn {
+    background: none; border: none; color: var(--orange);
+    font-weight: 800; font-size: 14px; font-family: 'Nunito', sans-serif;
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* Module tabs */
+  .modules-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .mod-tab {
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+    cursor: pointer; transition: all .15s; display: flex; gap: 4px; align-items: center;
+  }
+  .mod-tab.active { background: #EFF6FF; border-color: var(--blue); color: var(--blue); }
+  .mod-tab .mod-count {
+    background: #BFDBFE; color: var(--blue); border-radius: 999px;
+    padding: 1px 6px; font-size: 11px;
+  }
+  .mod-tab.active .mod-count { background: var(--blue); color: #fff; }
+
+  /* Lessons grid */
+  .lessons-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 24px;
+  }
+  .lesson-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F9FAFB;
+    font-size: 13px; font-weight: 600;
+  }
+  .lesson-icon {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .lesson-icon.done { background: #DCFCE7; color: #16A34A; }
+  .lesson-icon.locked { background: #F3F4F6; color: var(--muted); }
+  .lesson-icon.active { background: var(--blue); color: #fff; }
+  .lesson-num { font-size: 11px; color: var(--muted); width: 16px; flex-shrink: 0; }
+  .lesson-name { flex: 1; color: var(--text); }
+  .lesson-name.locked { color: var(--muted); }
+
+  .lesson-continue {
+    background: var(--orange); color: #fff;
+    border: none; border-radius: 999px;
+    padding: 3px 10px; font-size: 11px; font-weight: 700;
+    font-family: 'Nunito', sans-serif; cursor: pointer;
+  }
+
+  /* ── SCHEDULE CARD ── */
+  .schedule-card {
+    background: var(--card); border-radius: 20px; padding: 20px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .card-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 14px; }
+  .schedule-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; }
+  .day-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .day-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .day-label.today { color: var(--blue); }
+  .day-add {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #F3F4F6; border: 2px dashed #D1D5DB;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--muted); cursor: pointer;
+    transition: all .15s;
+  }
+  .day-add:hover { background: #FFF7ED; border-color: var(--orange); color: var(--orange); }
+  .day-add.today { background: #EFF6FF; border-color: var(--blue); color: var(--blue); }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    width: 260px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .profile-card {
+    background: var(--card); border-radius: 20px; padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .profile-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .profile-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 22px; border: 2.5px solid var(--orange);
+  }
+  .profile-name { font-size: 15px; font-weight: 800; color: var(--text); }
+
+  .profile-links { display: flex; flex-direction: column; gap: 8px; }
+  .profile-link {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 700; color: var(--orange);
+    cursor: pointer; padding: 4px 0;
+    text-decoration: none;
+  }
+  .profile-link .pl-icon { width: 20px; text-align: center; font-size: 16px; }
+  .profile-link:hover { color: var(--orange-dark); }
+
+  .tasks-card {
+    background: var(--card); border-radius: 20px; padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    flex: 1;
+  }
+  .tasks-empty {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 24px 0;
+    color: var(--muted); font-size: 13px; text-align: center; gap: 8px;
+  }
+  .tasks-empty-icon { font-size: 40px; opacity: .4; }
+
+  .see-all {
+    display: block; text-align: right;
+    color: var(--orange); font-weight: 700; font-size: 14px;
+    text-decoration: none; margin-top: 12px;
+    cursor: pointer;
+  }
+  .see-all:hover { color: var(--orange-dark); }
+
+  /* Extra course card (Blender) */
+  .extra-card {
+    background: var(--card); border-radius: 20px; padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .extra-thumb {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: linear-gradient(135deg, #FCD34D, #F97316);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .extra-title { font-size: 15px; font-weight: 800; color: var(--text); }
+  .extra-progress { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .extra-continue { color: var(--orange); font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 4px; display: inline-block; }
+  .extra-continue:hover { color: var(--orange-dark); }
+
+  /* FAB */
+  .fab {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(139,92,246,.25);
+    transition: transform .2s, box-shadow .2s;
+    z-index: 50;
+  }
+  .fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(139,92,246,.4); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">MARS<span>°</span></div>
+
+  <div class="stat-pill"><span class="icon">🟩</span> 272 666,9</div>
+  <div class="stat-pill"><span class="icon">🔥</span> 1</div>
+  <div class="stat-pill"><span class="icon">🪙</span> 1 738</div>
+  <div class="stat-pill"><span class="icon">⚡</span> 2 956</div>
+
+  <button class="btn-subscribe">Obuna bo'ling</button>
+
+  <div class="topbar-icons">
+    <button class="icon-btn" title="Bildirishnomalar">🔔</button>
+    <div class="avatar">🌙</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <a class="nav-item active"><span class="nav-icon">🏠</span> Asosiy</a>
+    <a class="nav-item"><span class="nav-icon">📋</span> Kurslarim</a>
+    <a class="nav-item"><span class="nav-icon">🎬</span> Eduverse</a>
+    <a class="nav-item"><span class="nav-icon">💻</span> &lt;MarsCode/&gt;</a>
+    <a class="nav-item"><span class="nav-icon">📰</span> Blog</a>
+    <a class="nav-item"><span class="nav-icon">💳</span> Onlayn to'lov</a>
+    <a class="nav-item"><span class="nav-icon">🛍️</span> Space shop</a>
+
+    <!-- Mascot placeholder -->
+    <div class="sidebar-mascot">
+      <svg width="100" height="130" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <rect x="28" y="60" width="44" height="52" rx="8" fill="#F3D9B1"/>
+        <!-- Shirt -->
+        <rect x="28" y="74" width="44" height="38" rx="6" fill="#E5E7EB"/>
+        <!-- Head -->
+        <ellipse cx="50" cy="46" rx="26" ry="28" fill="#FCD34D"/>
+        <!-- Hair -->
+        <path d="M24 38 Q28 10 50 12 Q72 10 76 38 Q60 24 50 26 Q40 24 24 38Z" fill="#92400E"/>
+        <!-- Eyes -->
+        <circle cx="41" cy="44" r="5" fill="white"/>
+        <circle cx="59" cy="44" r="5" fill="white"/>
+        <circle cx="42" cy="45" r="3" fill="#1F2937"/>
+        <circle cx="60" cy="45" r="3" fill="#1F2937"/>
+        <!-- Sunglasses -->
+        <rect x="34" y="40" width="14" height="9" rx="4" fill="#1F2937" opacity="0.85"/>
+        <rect x="52" y="40" width="14" height="9" rx="4" fill="#1F2937" opacity="0.85"/>
+        <line x1="48" y1="44" x2="52" y2="44" stroke="#1F2937" stroke-width="2"/>
+        <!-- Smile -->
+        <path d="M42 58 Q50 65 58 58" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Legs -->
+        <rect x="32" y="108" width="14" height="18" rx="4" fill="#6B7280"/>
+        <rect x="54" y="108" width="14" height="18" rx="4" fill="#6B7280"/>
+        <!-- Shoes -->
+        <rect x="30" y="122" width="18" height="8" rx="4" fill="#F97316"/>
+        <rect x="52" y="122" width="18" height="8" rx="4" fill="#F97316"/>
+      </svg>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="content">
+
+      <!-- MAP CARD -->
+      <div class="map-card">
+        <div class="map-inner">
+
+          <!-- Sky gradient base already on card -->
+
+          <!-- Water areas -->
+          <div class="sea-left"></div>
+          <div class="sea-right"></div>
+
+          <!-- Island ground -->
+          <div class="island-ground"></div>
+
+          <!-- Volcano -->
+          <div class="volcano"></div>
+          <div class="volcano-top"></div>
+          <div class="lava"></div>
+
+          <!-- Sailboat -->
+          <div class="sailboat">
+            <div class="boat-mast"></div>
+            <div class="boat-sail"></div>
+            <div class="boat-hull"></div>
+          </div>
+
+          <!-- Character -->
+          <div class="character">
+            <div class="char-head">
+              <span class="char-crown">👑</span>
+            </div>
+            <div class="char-body"></div>
+          </div>
+
+          <!-- Path dots -->
+          <div class="path-dots">
+            <div class="dot done" style="top:52%;left:18%">✓</div>
+            <div class="dot done" style="top:30%;left:28%">2</div>
+            <div class="dot done" style="top:48%;left:40%">3</div>
+            <div class="dot active" style="top:55%;left:52%">4</div>
+            <div class="dot" style="top:42%;left:62%">5</div>
+            <div class="dot" style="top:60%;left:70%">7</div>
+            <div class="dot" style="top:20%;left:72%">8</div>
+            <div class="dot" style="top:10%;left:82%">10</div>
+          </div>
+
+          <!-- Level badge -->
+          <div class="level-badge">
+            <div class="lvl-circle">9</div>
+            Darajangiz
+          </div>
+
+          <button class="expand-btn">↙ Batafsil</button>
+        </div>
+      </div>
+
+      <!-- COURSE CARD -->
+      <div class="course-card">
+        <div class="course-header">
+          <div class="progress-ring-wrap">
+            <svg width="64" height="64" viewBox="0 0 64 64">
+              <circle class="ring-bg" cx="32" cy="32" r="28"/>
+              <circle class="ring-fill" cx="32" cy="32" r="28"/>
+            </svg>
+            <div class="ring-label">41%</div>
+          </div>
+
+          <div class="course-info">
+            <div class="course-title">[New] Front-End</div>
+            <div class="course-code">nF-238</div>
+          </div>
+
+          <div class="course-stats">
+            <div class="stat-nums">
+              <span class="stat-done">52</span>
+              <span class="stat-total">76</span>
+              <button class="continue-btn">Davom etish ›</button>
+            </div>
+            <div class="stat-label">
+              <span>bajarildi</span>
+              <span>dars</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modules -->
+        <div class="modules-row">
+          <div class="mod-tab active">module 1 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 2 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 3 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 4 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 5 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 6 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 7 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 8 <span class="mod-count">12</span></div>
+          <div class="mod-tab">module 9 <span class="mod-count">12</span></div>
+        </div>
+
+        <!-- Lessons -->
+        <div class="lessons-grid">
+          <div class="lesson-item">
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name">Введение Front-End</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name">Использование HTML-тегов и расш...</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-icon active">▶</div>
+            <div class="lesson-name">Теги iframe и &lt;a&gt;</div>
+            <button class="lesson-continue">Davom etish</button>
+          </div>
+
+          <div class="lesson-item">
+            <span class="lesson-num">4</span>
+            <div class="lesson-icon locked">🔒</div>
+            <div class="lesson-name locked">Типы изображений и тег img</div>
+          </div>
+          <div class="lesson-item">
+            <span class="lesson-num">5</span>
+            <div class="lesson-icon locked">🔒</div>
+            <div class="lesson-name locked">Список элементов</div>
+          </div>
+          <div class="lesson-item">
+            <span class="lesson-num">9</span>
+            <div class="lesson-icon locked">🔒</div>
+            <div class="lesson-name locked">Экзамен</div>
+          </div>
+
+          <div class="lesson-item">
+            <span class="lesson-num">7</span>
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name" style="font-weight:800">Введение в CSS</div>
+          </div>
+          <div class="lesson-item">
+            <span class="lesson-num">6</span>
+            <div class="lesson-icon locked">🔒</div>
+            <div class="lesson-name locked">CSS продолжение</div>
+          </div>
+          <div class="lesson-item">
+            <span class="lesson-num"></span>
+            <div class="lesson-icon locked">🔒</div>
+            <div class="lesson-name locked">Table</div>
+          </div>
+
+          <div class="lesson-item">
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name">Теги формы</div>
+          </div>
+          <div class="lesson-item">
+            <span class="lesson-num">11</span>
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name">Box Modeling</div>
+          </div>
+          <div class="lesson-item">
+            <div class="lesson-icon done">✓</div>
+            <div class="lesson-name">Экзамен</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ROW -->
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+
+        <!-- Schedule -->
+        <div class="schedule-card" style="flex:1;min-width:260px">
+          <div class="card-title">Qo'shimcha dars</div>
+          <div class="schedule-grid">
+            <div class="day-col">
+              <div class="day-label">Dush</div>
+              <div class="day-add">+</div>
+            </div>
+            <div class="day-col">
+              <div class="day-label">Sesh</div>
+              <div class="day-add">+</div>
+            </div>
+            <div class="day-col">
+              <div class="day-label today">Chor</div>
+              <div class="day-add today">+</div>
+            </div>
+            <div class="day-col">
+              <div class="day-label">Pay</div>
+              <div class="day-add">+</div>
+            </div>
+            <div class="day-col">
+              <div class="day-label">Jum</div>
+              <div class="day-add">+</div>
+            </div>
+            <div class="day-col">
+              <div class="day-label">Shan</div>
+              <div class="day-add">+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blender extra -->
+        <div class="extra-card" style="flex:1;min-width:220px">
+          <div class="extra-thumb">🎨</div>
+          <div>
+            <div class="extra-title">Blender</div>
+            <div class="extra-progress">27% bajarildi</div>
+            <a class="extra-continue">Davom etish ›</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+
+      <!-- Profile dropdown -->
+      <div class="profile-card">
+        <div class="profile-row">
+          <div class="profile-avatar">🌙</div>
+          <div class="profile-name">Mirsaidov Miraziz</div>
+        </div>
+        <div class="profile-links">
+          <a class="profile-link"><span class="pl-icon">👤</span> Davomat</a>
+          <a class="profile-link"><span class="pl-icon">🌐</span> O'zbekcha</a>
+          <button id="chiqish" class="profile-link" onclick="chiqish()" ><span class="pl-icon">🚪</span> Platformadan chiqish</button>
+        </div>
+      </div>
+
+      <!-- Tasks -->
+      <div class="tasks-card">
+        <div class="card-title">Topshiriqlar</div>
+        <div class="tasks-empty">
+          <div class="tasks-empty-icon">📋</div>
+          <div>Topshiriqlar yo'q</div>
+        </div>
+        <a class="see-all">Barchasi ›</a>
+      </div>
+
+    </aside>
+  </main>
+</div>
+
+<!-- FAB -->
+<div class="fab" title="AI Yordamchi">✨</div>
+<script src="./index.js"></script>
+</body>
+</html>

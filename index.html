@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space — Kirish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+
+    <div class="card">
+
+      <!-- Top bar -->
+      <a href="#" class="offerta-link">Offerta</a>
+      <button class="lang-switch">O'zb</button>
+
+      <!-- Title -->
+      <h1 class="form-title">Spacega xush kelibsiz</h1>
+      <p class="form-subtitle">Bugun nimani o'rganamiz?</p>
+
+      <!-- Tab toggle -->
+      <div class="tab-group">
+        <button class="tab-btn active" data-tab="student" type="button">Student</button>
+        <button class="tab-btn" data-tab="parent" type="button">Ota-ona</button>
+      </div>
+
+      <!-- Form -->
+      <form action="" id="loginForm" novalidate>
+        <input id="id" required type="number" placeholder="Mars ID" autocomplete="username" />
+
+        <div class="pass-wrapper">
+          <input id="pass" required type="password" placeholder="Parol" autocomplete="current-password" />
+          <button id="eye" type="button" title="Ko'rish">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+          <button style="display:none;" id="eyeslash" type="button" title="Yashirish">
+            <i class="fa-solid fa-eye-slash"></i>
+          </button>
+        </div>
+
+        <button type="submit">Kirish</button>
+      </form>
+
+      <!-- Alert -->
+      <div>
+        <p class="alert"></p>
+      </div>
+
+      <!-- Register row -->
+      <p class="register-row">
+        Akkauntga ega emasmisiz? <a href="#">Ro'yhatdan o'tish</a>
+      </p>
+
+    </div>
+
+    <script src="./index.js"></script>
+   
+  </body>
+</html>
